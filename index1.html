@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caffé Milani – Since 1937</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    '#F5F0E8',
+            espresso: '#1A0F00',
+            roast:    '#3D1F00',
+            milani:   '#6B2A10',
+            olive:    '#3B3B1A',
+            caramel:  '#C8823A',
+            gold:     '#B8922E',
+            ivory:    '#F0EBE1',
+            bark:     '#6B4226',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            serif:   ['Cormorant Garamond', 'serif'],
+            sans:    ['Jost', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background-color: #F0EBE1; color: #1A0F00; }
+
+    .hero-left-img {
+      background-image: url('https://caffemilani.it/cdn/shop/files/caffe-milani-lago-di-como-barca.jpg?v=1767879905&width=1600');
+      background-size: cover; background-position: center;
+    }
+    .hero-right-img {
+      background-image: url('https://caffemilani.it/cdn/shop/files/caffe-milani-caffe-in-grani_8f5f1ce8-973b-4520-b04d-3116363e74cb.jpg?v=1769419696&width=2048');
+      background-size: cover; background-position: center;
+    }
+
+    .nav-link {
+      position: relative; font-family: 'Jost', sans-serif;
+      font-weight: 400; font-size: 0.82rem; letter-spacing: 0.03em; color: #1A0F00;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      width: 0; height: 1px; background: #6B2A10; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #6B2A10; }
+
+    .dropdown { display: none; }
+    .dropdown-trigger:hover .dropdown { display: block; }
+
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-img { transition: transform 0.5s ease; }
+
+    .category-card:hover img { transform: scale(1.06); }
+    .category-card img { transition: transform 0.6s ease; }
+
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .btn-dark {
+      background: #1A0F00; color: #F0EBE1;
+      font-family: 'Jost', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; transition: background 0.3s; display: inline-block;
+    }
+    .btn-dark:hover { background: #6B2A10; }
+
+    .btn-light {
+      border: 1px solid #1A0F00; color: #1A0F00;
+      font-family: 'Jost', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; transition: background 0.3s, color 0.3s; display: inline-block;
+    }
+    .btn-light:hover { background: #1A0F00; color: #F0EBE1; }
+
+    .tag { font-size: 0.58rem; letter-spacing: 0.13em; text-transform: uppercase; }
+
+    /* subtle grain */
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.3;
+    }
+  </style>
+</head>
+
+<body x-data="{ menuOpen: false, cartOpen: false, slide: 0 }" class="bg-ivory">
+
+<!-- ══════════════════════════════════════════
+     TOP ANNOUNCEMENT BAR  – accurate olive-green
+══════════════════════════════════════════ -->
+<div class="relative flex items-center justify-center py-2.5 px-12 text-center overflow-hidden"
+     style="background:#3B3B1A; color:#F0EBE1;">
+  <!-- prev -->
+  <button @click="slide = (slide - 1 + 3) % 3"
+    class="absolute left-4 text-sm opacity-70 hover:opacity-100 transition-opacity select-none">&#8592;</button>
+
+  <div class="text-[11px] font-sans tracking-widest min-h-[1rem]">
+    <span x-show="slide === 0" x-transition>
+      Sign up for our newsletter. Get <strong class="underline underline-offset-2 font-semibold">10% off now.</strong>
+    </span>
+    <span x-show="slide === 1" x-transition>
+      Free shipping in Italy on orders over €40
+    </span>
+    <span x-show="slide === 2" x-transition>
+      Excellence in coffee since 1937 &middot; Lake Como
+    </span>
+  </div>
+
+  <!-- next -->
+  <button @click="slide = (slide + 1) % 3"
+    class="absolute right-4 text-sm opacity-70 hover:opacity-100 transition-opacity select-none">&#8594;</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION  – ivory background, teapot left, centred nav
+══════════════════════════════════════════ -->
+<header class="sticky top-0 z-50 border-b" style="background:#F0EBE1; border-color:rgba(26,15,0,0.08);">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-6">
+
+    <!-- Teapot logo (left) -->
+    <a href="#" class="flex-shrink-0" aria-label="Caffé Milani home">
+      <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <!-- body -->
+        <ellipse cx="30" cy="36" rx="16" ry="11" fill="#3D1F00"/>
+        <!-- spout -->
+        <path d="M14 34 Q6 30 6 36 Q6 42 14 40" stroke="#3D1F00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- handle -->
+        <path d="M46 30 Q55 26 54 34 Q53 42 46 40" stroke="#3D1F00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- neck -->
+        <ellipse cx="30" cy="24" rx="9" ry="5" fill="#3D1F00"/>
+        <!-- lid -->
+        <ellipse cx="30" cy="18" rx="7" ry="3" fill="#3D1F00"/>
+        <!-- knob -->
+        <circle cx="30" cy="14.5" r="2.5" fill="#3D1F00"/>
+      </svg>
+    </a>
+
+    <!-- Centred nav -->
+    <nav class="hidden lg:flex items-center gap-7 flex-1 justify-center">
+      <div class="relative group dropdown-trigger">
+        <a href="#" class="nav-link">Products</a>
+        <div class="dropdown absolute top-8 left-0 border border-espresso/10 shadow-xl min-w-[230px] py-3 z-50 rounded-sm"
+             style="background:#F0EBE1;">
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Whole Bean Coffee</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Nespresso® Compatible Capsules</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Ground Coffee</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Coffee Pods</a>
+          <div class="border-t border-espresso/10 my-1 mx-5"></div>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Gift Ideas & Accessories</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Gift Cards</a>
+        </div>
+      </div>
+      <div class="relative group dropdown-trigger">
+        <a href="#" class="nav-link">Caffè Milani World</a>
+        <div class="dropdown absolute top-8 left-0 border border-espresso/10 shadow-xl min-w-[210px] py-3 z-50 rounded-sm"
+             style="background:#F0EBE1;">
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Our Identity</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Production & Certifications</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Sustainability</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Partnerships</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">Exposure</a>
+      <div class="relative group dropdown-trigger">
+        <a href="#" class="nav-link">Professionals</a>
+        <div class="dropdown absolute top-8 left-0 border border-espresso/10 shadow-xl min-w-[240px] py-3 z-50 rounded-sm"
+             style="background:#F0EBE1;">
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Professional Solutions</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Whole Bean – Pro Products</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Espresso System Milani</a>
+          <a href="#" class="block px-5 py-2 text-[13px] font-sans text-espresso hover:text-milani hover:bg-cream/50 transition-colors">Altascuola Coffee Training</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">Magazine</a>
+      <a href="#" class="nav-link">Contacts</a>
+    </nav>
+
+    <!-- Right icons -->
+    <div class="flex items-center gap-0.5 ml-auto">
+      <div class="hidden md:flex items-center gap-1 pr-3 mr-2 border-r border-espresso/15">
+        <span class="font-sans text-xs text-espresso/60">English</span>
+        <svg class="w-2.5 h-2.5 text-espresso/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <button class="p-2 text-espresso hover:text-milani transition-colors hidden md:block" title="Account">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+      </button>
+      <button class="p-2 text-espresso hover:text-milani transition-colors hidden md:block" title="Search">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+      </button>
+      <button @click="cartOpen = !cartOpen" class="relative p-2 text-espresso hover:text-milani transition-colors" title="Cart">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="absolute top-0.5 right-0.5 bg-milani text-white text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">0</span>
+      </button>
+      <button @click="menuOpen = !menuOpen" class="lg:hidden p-2 text-espresso hover:text-milani transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div x-show="menuOpen" x-transition class="lg:hidden border-t border-espresso/10 px-6 py-5 space-y-4"
+       style="background:#F0EBE1;">
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Products</a>
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Caffè Milani World</a>
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Exposure</a>
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Professionals</a>
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Magazine</a>
+    <a href="#" class="block font-sans text-sm tracking-widest uppercase text-espresso hover:text-milani">Contacts</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO  – split bg, diamond logo centred at top, text at bottom-centre
+══════════════════════════════════════════ -->
+<section class="relative min-h-[88vh] flex flex-col overflow-hidden">
+
+  <!-- Split backgrounds -->
+  <div class="absolute inset-0 flex pointer-events-none">
+    <div class="w-1/2 hero-left-img"></div>
+    <div class="w-1/2 hero-right-img"></div>
+  </div>
+  <!-- Overlays -->
+  <div class="absolute inset-0 flex pointer-events-none">
+    <div class="w-1/2 bg-black/40"></div>
+    <div class="w-1/2 bg-black/22"></div>
+  </div>
+
+  <!-- Diamond logo centred -->
+  <div class="relative z-10 flex flex-col items-center pt-10 select-none">
+    <!-- outer diamond -->
+    <div class="relative" style="width:210px;height:210px;">
+      <!-- filled rotated square -->
+      <div class="absolute inset-0" style="background:#6B2A10;transform:rotate(45deg);"></div>
+      <!-- border inset -->
+      <div class="absolute" style="inset:10px;border:1.5px solid rgba(255,255,255,0.32);transform:rotate(45deg);"></div>
+      <!-- content (counter-rotated) -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-white">
+        <span class="font-sans font-light text-[9px] tracking-[0.28em] uppercase" style="letter-spacing:0.28em;">CAFFÉ</span>
+        <span class="font-display font-bold text-[30px] leading-none tracking-wide">MILANI</span>
+        <!-- teapot / samovar SVG icon -->
+        <svg width="34" height="30" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="mt-1">
+          <ellipse cx="26" cy="30" rx="17" ry="11" fill="white"/>
+          <path d="M9 28 Q2 24 2 30 Q2 37 9 34" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M43 26 Q52 22 51 30" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="26" cy="18" rx="10" ry="5" fill="white"/>
+          <rect x="22" y="12" width="8" height="6" rx="1.5" fill="white"/>
+          <ellipse cx="26" cy="10" rx="3.5" ry="2.5" fill="white"/>
+          <rect x="24.2" y="7" width="3.5" height="3.5" rx="0.8" fill="white"/>
+        </svg>
+      </div>
+    </div>
+    <!-- Since 1937 -->
+    <p class="relative z-10 mt-3 text-white/80 font-sans text-[11px] tracking-[0.4em] uppercase">Since 1937</p>
+  </div>
+
+  <!-- Bottom text block -->
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-end pb-16 md:pb-20 px-6 text-center">
+    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-5 drop-shadow-lg">
+      Excellent coffee,<br/><em class="font-normal italic">every day.</em>
+    </h1>
+    <p class="font-serif text-white/80 text-lg md:text-xl leading-relaxed max-w-lg mb-9">
+      From the shores of Lake Como, a wide selection of fine coffees, capable of conquering even the most refined palates.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="#products" class="btn-dark">Shop Now</a>
+      <a href="#about"
+         class="border border-white/55 text-white font-sans text-xs tracking-widest uppercase px-8 py-3.5 hover:bg-white/10 transition-colors">
+        Discover More
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TASTE PROFILER STRIP
+══════════════════════════════════════════ -->
+<section style="background:#3D1F00;" class="py-5 text-cream">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+           style="background:rgba(200,130,58,0.2);">
+        <svg class="w-4 h-4 text-caramel" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-sans font-medium text-sm text-cream">Taste Profiler</p>
+        <p class="font-serif italic text-cream/60 text-sm">Not sure which coffee to pick? Find your perfect match.</p>
+      </div>
+    </div>
+    <a href="#"
+       class="border border-cream/40 text-cream font-sans text-xs tracking-widest uppercase px-6 py-3 hover:bg-cream hover:text-espresso transition-colors whitespace-nowrap">
+      Take the Test →
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BEST SELLERS
+══════════════════════════════════════════ -->
+<section id="products" class="py-20 bg-ivory">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <p class="font-serif italic text-caramel text-sm tracking-widest mb-2">Our selection</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-espresso">Best Sellers</h2>
+      </div>
+      <a href="#" class="hidden md:block font-sans text-xs tracking-widest uppercase text-espresso border-b border-espresso hover:text-milani hover:border-milani transition-colors pb-1">View All →</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <!-- Card 1 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3 relative" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Capsule_Kit_Degustazione.png?v=1773387231&width=600" alt="Tasting Kit" class="product-img w-full h-full object-cover"/>
+          <span class="absolute top-2 left-2 tag bg-espresso text-cream px-2 py-0.5 font-sans">Kit</span>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Capsules</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Tasting Kit</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€41.10</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3 relative" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Capsule_12_Gran_Espresso.png?v=1773387297&width=600" alt="Gran Espresso" class="product-img w-full h-full object-cover"/>
+          <span class="absolute top-2 left-2 tag bg-caramel text-white px-2 py-0.5 font-sans">Subscription</span>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Capsules</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Gran Espresso</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€7.50</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3 relative" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Grani_200_Kit_Miscele.png?v=1770796116&width=600" alt="Blend Kit" class="product-img w-full h-full object-cover"/>
+          <span class="absolute top-2 left-2 tag bg-espresso text-cream px-2 py-0.5 font-sans">Kit</span>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Whole Bean</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Blend Kit</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€37.20</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Grani_500_fine_Cafe.png?v=1769417460&width=600" alt="Fine Cafè" class="product-img w-full h-full object-cover"/>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Whole Bean</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Fine Cafè</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€17.80</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Macinato_250_Como_1907.png?v=1768489690&width=600" alt="Como 1907" class="product-img w-full h-full object-cover"/>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Ground</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Como 1907</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€8.95</p>
+      </div>
+      <!-- Card 6 -->
+      <div class="product-card cursor-pointer group">
+        <div class="overflow-hidden aspect-square mb-3 relative" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Grani_Kit_Monorigine.png?v=1774015616&width=600" alt="Single-Origin Kit" class="product-img w-full h-full object-cover"/>
+          <span class="absolute top-2 left-2 tag bg-espresso text-cream px-2 py-0.5 font-sans">Kit</span>
+        </div>
+        <p class="font-sans text-[10px] text-espresso/45 tracking-widest uppercase mb-1">Whole Bean</p>
+        <h3 class="font-display text-sm font-semibold text-espresso mb-1">Single-Origin Kit</h3>
+        <p class="font-sans text-milani text-sm font-semibold">€43.50</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- rule -->
+<div class="mx-8 h-px" style="background:linear-gradient(90deg,transparent,rgba(107,42,16,0.3),transparent);"></div>
+
+<!-- ══════════════════════════════════════════
+     BRAND STORY
+══════════════════════════════════════════ -->
+<section id="about" class="py-20 bg-ivory">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="order-2 lg:order-1">
+      <p class="font-serif italic text-caramel text-sm tracking-widest mb-4">Since 1937</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-espresso leading-tight mb-6">
+        Excellence in coffee,<br/><em class="font-normal">every single day.</em>
+      </h2>
+      <p class="font-serif text-espresso/68 text-lg leading-relaxed mb-8">
+        From the shores of Lake Como, a wide selection of fine coffees capable of conquering even the most refined palates. We select, roast and tell the story of coffee with artisanal passion and international vision.
+      </p>
+      <a href="#" class="btn-dark">Shop Now</a>
+    </div>
+    <div class="order-1 lg:order-2 grid grid-cols-2 gap-4">
+      <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-lago-di-como-barca.jpg?v=1767879905&width=800"
+           alt="Lake Como" class="w-full h-64 object-cover"/>
+      <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-chicchi-caffe-tostato.jpg?v=1767880134&width=800"
+           alt="Roasted beans" class="w-full h-64 object-cover mt-8"/>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SPECIAL EDITION
+══════════════════════════════════════════ -->
+<section class="py-20" style="background:#F5F0E8;">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Macinato_Grani_Collezione_Privata_Serena_Confalonieri_5.jpg?v=1776174298&width=1200"
+           alt="Special Edition" class="w-full h-80 lg:h-[500px] object-cover"/>
+    </div>
+    <div class="space-y-5">
+      <span class="tag bg-espresso text-cream px-3 py-1.5 font-sans inline-block">Special Edition</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-espresso leading-tight">
+        Serena Confalonieri<br/>× Caffé Milani
+      </h2>
+      <p class="font-serif text-espresso/68 text-lg leading-relaxed">
+        For Milan Design Week, Caffé Milani presents a brand-new interpretation of the Collezione Privata blend, designed by the Milanese art director.
+      </p>
+      <div class="grid grid-cols-2 gap-4 pt-3">
+        <div class="product-card cursor-pointer group">
+          <div class="overflow-hidden aspect-square mb-3" style="background:#FAF7F2;">
+            <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Macinato_Collezione_Privata_Serena_Confalonieri.jpg?v=1776235928&width=600"
+                 alt="Collezione Privata Ground" class="product-img w-full h-full object-cover"/>
+          </div>
+          <span class="tag text-caramel font-sans block mb-1">Special Edition</span>
+          <h3 class="font-display text-sm text-espresso">Collezione Privata Ground</h3>
+          <p class="font-sans text-milani text-sm font-semibold mt-1">€11.20</p>
+        </div>
+        <div class="product-card cursor-pointer group">
+          <div class="overflow-hidden aspect-square mb-3" style="background:#FAF7F2;">
+            <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Grani_Collezione_Privata_Serena_Confalonieri.jpg?v=1776177363&width=600"
+                 alt="Collezione Privata Whole Bean" class="product-img w-full h-full object-cover"/>
+          </div>
+          <span class="tag text-caramel font-sans block mb-1">Special Edition</span>
+          <h3 class="font-display text-sm text-espresso">Collezione Privata Whole Bean</h3>
+          <p class="font-sans text-milani text-sm font-semibold mt-1">€11.20</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CATEGORY GRID
+══════════════════════════════════════════ -->
+<section class="py-20 bg-ivory">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="font-display text-3xl font-bold text-espresso text-center mb-12">Shop by Category</h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="#" class="category-card group relative overflow-hidden block">
+        <div class="aspect-[3/4] overflow-hidden" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Grani_200_Kit_Miscele.png?v=1770796116&width=600" alt="Whole Bean" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 to-transparent flex flex-col justify-end p-5">
+          <p class="font-sans text-[10px] tracking-widest uppercase text-white/60 mb-1">Shop</p>
+          <h3 class="font-display text-lg font-bold text-white">Whole Bean Coffee</h3>
+        </div>
+      </a>
+      <a href="#" class="category-card group relative overflow-hidden block">
+        <div class="aspect-[3/4] overflow-hidden" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Capsule_Kit_Degustazione.png?v=1773387231&width=600" alt="Capsules" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 to-transparent flex flex-col justify-end p-5">
+          <p class="font-sans text-[10px] tracking-widest uppercase text-white/60 mb-1">Shop</p>
+          <h3 class="font-display text-lg font-bold text-white">Nespresso® Capsules</h3>
+        </div>
+      </a>
+      <a href="#" class="category-card group relative overflow-hidden block">
+        <div class="aspect-[3/4] overflow-hidden" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Macinato_250_Como_1907.png?v=1768489690&width=600" alt="Ground Coffee" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 to-transparent flex flex-col justify-end p-5">
+          <p class="font-sans text-[10px] tracking-widest uppercase text-white/60 mb-1">Shop</p>
+          <h3 class="font-display text-lg font-bold text-white">Ground Coffee</h3>
+        </div>
+      </a>
+      <a href="#" class="category-card group relative overflow-hidden block">
+        <div class="aspect-[3/4] overflow-hidden" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Idee_Regalo_Selezione_Casa_Milani.png?v=1768989064&width=600" alt="Gift Ideas" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 to-transparent flex flex-col justify-end p-5">
+          <p class="font-sans text-[10px] tracking-widest uppercase text-white/60 mb-1">Discover</p>
+          <h3 class="font-display text-lg font-bold text-white">Gift Ideas</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     EXTRAS
+══════════════════════════════════════════ -->
+<section style="background:#3D1F00;" class="py-20 text-cream">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="font-serif italic text-caramel text-center text-xl mb-3">More than just coffee.</p>
+    <p class="font-sans text-cream/60 text-center text-sm tracking-wide mb-16 max-w-lg mx-auto">Objects, gifts and experiences completing our world, around the daily coffee ritual.</p>
+    <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cream/10">
+      <div class="p-10 text-center group hover:bg-black/20 transition-colors">
+        <div class="w-12 h-12 border border-caramel/35 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:border-caramel transition-colors">
+          <svg class="w-5 h-5 text-caramel" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM12 12v.01"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Accessories</h3>
+        <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">Objects designed to elevate coffee even in the smallest daily moments.</p>
+        <a href="#" class="font-sans text-xs tracking-widest uppercase text-caramel hover:text-cream transition-colors border-b border-caramel/35 pb-0.5">Shop →</a>
+      </div>
+      <div class="p-10 text-center group hover:bg-black/20 transition-colors">
+        <div class="w-12 h-12 border border-caramel/35 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:border-caramel transition-colors">
+          <svg class="w-5 h-5 text-caramel" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a4 4 0 0 1 4-4h.001M12 8V6a4 4 0 0 0-4-4H8M20 21H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1z"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Gift Ideas</h3>
+        <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">Special gift boxes and proposals for every coffee lover.</p>
+        <a href="#" class="font-sans text-xs tracking-widest uppercase text-caramel hover:text-cream transition-colors border-b border-caramel/35 pb-0.5">Discover →</a>
+      </div>
+      <div class="p-10 text-center group hover:bg-black/20 transition-colors">
+        <div class="w-12 h-12 border border-caramel/35 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:border-caramel transition-colors">
+          <svg class="w-5 h-5 text-caramel" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Gift Cards</h3>
+        <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">A simple, welcome gift — customisable for every occasion.</p>
+        <a href="#" class="font-sans text-xs tracking-widest uppercase text-caramel hover:text-cream transition-colors border-b border-caramel/35 pb-0.5">Buy →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SUSTAINABILITY  (split)
+══════════════════════════════════════════ -->
+<section class="grid lg:grid-cols-2" style="min-height:520px;">
+  <div class="relative">
+    <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-origine-selezione-chicchi.jpg?v=1767886013&width=1200"
+         alt="Sustainability" class="w-full h-full object-cover min-h-80"/>
+    <div class="absolute inset-0" style="background:rgba(26,15,0,0.35);"></div>
+  </div>
+  <div class="bg-espresso flex items-center px-10 lg:px-16 py-16">
+    <div>
+      <p class="font-sans text-xs tracking-widest uppercase text-caramel mb-4">Caffé Milani World</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-cream leading-tight mb-6">
+        Every coffee tells our commitment to a more sustainable future.
+      </h2>
+      <p class="font-serif text-cream/55 text-lg leading-relaxed mb-8">
+        From origin to cup, every choice is guided by responsibility towards the planet and the farming communities.
+      </p>
+      <a href="#" class="border border-cream/35 text-cream font-sans text-xs tracking-widest uppercase px-7 py-3.5 hover:bg-cream hover:text-espresso transition-colors inline-block">
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     EXHIBITION
+══════════════════════════════════════════ -->
+<section class="py-20 bg-ivory">
+  <div class="w-full">
+    <div class="relative overflow-hidden min-h-[520px] flex items-center justify-center text-center bg-cover bg-center"
+         style="background-image:url('https://caffemilani.it/cdn/shop/files/caffe-milani-esposizione-lipomo-como.jpg?v=1768916324&width=1200');">
+      <div class="absolute inset-0 bg-black/55"></div>
+      <div class="relative z-10 max-w-3xl px-6 py-20 flex flex-col items-center">
+        <p class="font-serif italic text-white/75 text-sm mb-5">A place to live, not just to visit</p>
+        <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">Caffé Milani Exhibition</h2>
+        <p class="font-serif text-white/75 text-lg leading-relaxed mb-10 max-w-xl">
+          An experiential space open to the public, designed to tell the story of coffee in all its forms. Explore, learn, and join guided tastings and immersive experiences.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#" class="bg-white text-espresso font-sans uppercase tracking-widest text-xs px-8 py-4 hover:bg-caramel hover:text-white transition rounded-xl">Discover the Exhibition</a>
+          <a href="#" class="bg-white text-espresso font-sans uppercase tracking-widest text-xs px-8 py-4 hover:bg-caramel hover:text-white transition rounded-xl">Join an Experience</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROFESSIONALS
+══════════════════════════════════════════ -->
+<section style="background:#F5F0E8;" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 text-center mb-14">
+    <h2 class="font-display text-4xl font-bold text-espresso mb-4">Coffee Professionals</h2>
+    <p class="font-serif text-espresso/65 text-lg max-w-2xl mx-auto">Solutions designed for those who make espresso a profession. Consistent quality, dedicated formats, selected blends.</p>
+  </div>
+  <div class="grid md:grid-cols-3" style="background:#241401;">
+    <div class="group p-12 md:p-14">
+      <div class="overflow-hidden mb-5">
+        <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-bar-professionisti.jpg?v=1767886717&width=800"
+             alt="Bar" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"/>
+      </div>
+      <h3 class="font-display text-xl font-semibold text-ivory mb-2">Professional Solutions</h3>
+      <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">Blends crafted for bars — perfect balance of consistent quality and impeccable cup yield.</p>
+      <a href="#" class="bg-white text-espresso font-sans uppercase tracking-widest text-xs px-6 py-3 hover:bg-caramel hover:text-white transition rounded-xl inline-block">Discover →</a>
+    </div>
+    <div class="group p-12 md:p-14 border-t md:border-t-0 md:border-l border-white/5">
+      <div class="overflow-hidden mb-5" style="background:#F0EBE1;">
+        <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-prodotti-professionisti.png?v=1767887033&width=800"
+             alt="Pro products" class="w-full h-52 object-cover object-center group-hover:scale-105 transition-transform duration-500"/>
+      </div>
+      <h3 class="font-display text-xl font-semibold text-ivory mb-2">Espresso System Milani</h3>
+      <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">A complete line: capsules, tin canisters and professional machines for top-quality extraction.</p>
+      <a href="#" class="bg-white text-espresso font-sans uppercase tracking-widest text-xs px-6 py-3 hover:bg-caramel hover:text-white transition rounded-xl inline-block">Discover →</a>
+    </div>
+    <div class="group p-12 md:p-14 border-t md:border-t-0 md:border-l border-white/5">
+      <div class="overflow-hidden mb-5" style="background:#F0EBE1;">
+        <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-altascuola-professionisti-merchandising.png?v=1767887029&width=800"
+             alt="Altascuola" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"/>
+      </div>
+      <span class="font-sans text-xs tracking-widest uppercase text-caramel">Altascuola Coffee Training</span>
+      <h3 class="font-display text-xl font-semibold text-ivory mt-1 mb-2">Professional Training</h3>
+      <p class="font-serif text-cream/55 text-sm leading-relaxed mb-5">Theory, practice and development courses for baristas and industry operators.</p>
+      <a href="#" class="bg-white text-espresso font-sans uppercase tracking-widest text-xs px-6 py-3 hover:bg-caramel hover:text-white transition rounded-xl inline-block">View Courses →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MAGAZINE / LATEST NEWS
+══════════════════════════════════════════ -->
+<section class="py-20 bg-ivory">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <p class="font-serif italic text-caramel text-sm mb-2">Stories & insights</p>
+        <h2 class="font-display text-4xl font-bold text-espresso">Latest News</h2>
+      </div>
+      <a href="#" class="hidden md:block font-sans text-xs tracking-widest uppercase text-espresso border border-espresso px-4 py-2.5 rounded-xl hover:bg-espresso hover:text-cream transition-colors">Go to Magazine →</a>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="group cursor-pointer">
+        <div class="overflow-hidden h-44 mb-4" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/articles/Caffe_Milani_TUTTOFOOD_1_6e20b45d-53ea-43c7-b7e6-8939494baaa7.jpg?v=1776174298&width=600"
+               alt="TuttoFood 2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <span class="font-sans text-[10px] tracking-widest uppercase text-caramel">Events · 6 May 2026</span>
+        <h3 class="font-display text-sm font-semibold text-espresso mt-1 group-hover:text-milani transition-colors leading-snug">TUTTOFOOD 2026: Caffè Milani Meets New Taste Experiences</h3>
+      </article>
+      <article class="group cursor-pointer">
+        <div class="overflow-hidden h-44 mb-4" style="background:#F5F0E8;">
+          <img src="https://caffemilani.it/cdn/shop/articles/IMG_1923_6ec0adcc-bfb2-4992-a6a8-2f1664cb89d6.jpg?v=1777555600&width=800"
+               alt="Explore Lake Como" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <span class="font-sans text-[10px] tracking-widest uppercase text-caramel">Press · 30 Apr 2026</span>
+        <h3 class="font-display text-sm font-semibold text-espresso mt-1 group-hover:text-milani transition-colors leading-snug">Caffé Milani in the Explore Lake Como 2026 Guide by Wonderlake</h3>
+      </article>
+      <article class="group cursor-pointer">
+        <div class="overflow-hidden h-44 mb-4">
+          <img src="https://caffemilani.it/cdn/shop/files/Caffe_Milani_Macinato_Grani_Collezione_Privata_Serena_Confalonieri_5.jpg?v=1776174298&width=600"
+               alt="Serena Confalonieri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <span class="font-sans text-[10px] tracking-widest uppercase text-caramel">Products · 15 Apr 2026</span>
+        <h3 class="font-display text-sm font-semibold text-espresso mt-1 group-hover:text-milani transition-colors leading-snug">Serena Confalonieri for Caffé Milani: a Special Edition for Collezione Privata</h3>
+      </article>
+      <article class="group cursor-pointer">
+        <div class="overflow-hidden h-44 mb-4">
+          <img src="https://caffemilani.it/cdn/shop/articles/Ricette_057c9177-1ddc-4559-a0b3-a50b729da7b1.png?v=1775807521&width=800"
+               alt="Coffee Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <span class="font-sans text-[10px] tracking-widest uppercase text-caramel">Products · 10 Apr 2026</span>
+        <h3 class="font-display text-sm font-semibold text-espresso mt-1 group-hover:text-milani transition-colors leading-snug">Chicco Farcito – a Coffee Burger Like No Other!</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════════ -->
+<section id="newsletter" class="relative overflow-hidden bg-espresso py-24">
+  <div class="absolute inset-0 pointer-events-none">
+    <img src="https://caffemilani.it/cdn/shop/files/caffe-milani-dal-1937-ristorexpo.jpg?v=1767948010&width=2048"
+         alt="" class="w-full h-full object-cover opacity-20"/>
+  </div>
+  <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+    <p class="font-serif italic text-caramel text-sm tracking-widest mb-4">Stay updated</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold text-cream mb-4">Subscribe to our newsletter</h2>
+    <p class="font-serif text-cream/65 text-lg mb-8">
+      Receive news, events and stories from the Caffé Milani world and get <strong class="text-caramel">10% off</strong> your first order.
+    </p>
+    <div class="flex flex-col sm:flex-row max-w-md mx-auto">
+      <input type="email" placeholder="Your email address"
+             class="flex-1 border border-cream/20 text-cream placeholder-cream/35 px-5 py-3.5 font-sans text-sm focus:outline-none focus:border-caramel"
+             style="background:rgba(245,240,232,0.1);"/>
+      <button class="text-white font-sans text-xs tracking-widest uppercase px-7 py-3.5 whitespace-nowrap transition-colors hover:opacity-90"
+              style="background:#C8823A;">
+        Subscribe
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="bg-espresso text-cream">
+  <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <!-- Brand -->
+    <div>
+      <div class="mb-5">
+        <div class="font-display text-2xl font-bold text-cream">Caffé Milani</div>
+        <div class="font-serif italic text-caramel text-sm mt-1">Since 1937</div>
+      </div>
+      <p class="font-sans text-xs text-cream/40 leading-relaxed">
+        MILANI SPA<br/>Via Provinciale, 811<br/>22030 Lipomo (CO) — Italy<br/>VAT: 00809790132
+      </p>
+      <div class="flex gap-3 mt-6">
+        <a href="https://www.facebook.com/caffemilani/" target="_blank"
+           class="w-8 h-8 border border-cream/18 flex items-center justify-center hover:border-caramel hover:text-caramel transition-colors text-cream/40">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/caffemilani/" target="_blank"
+           class="w-8 h-8 border border-cream/18 flex items-center justify-center hover:border-caramel hover:text-caramel transition-colors text-cream/40">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@caffemilani1937" target="_blank"
+           class="w-8 h-8 border border-cream/18 flex items-center justify-center hover:border-caramel hover:text-caramel transition-colors text-cream/40">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1A0F00"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/milani-s.p.a./" target="_blank"
+           class="w-8 h-8 border border-cream/18 flex items-center justify-center hover:border-caramel hover:text-caramel transition-colors text-cream/40">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Explore -->
+    <div>
+      <h4 class="font-sans text-[10px] tracking-widest uppercase text-cream/35 mb-5">Explore</h4>
+      <ul class="space-y-3">
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Products</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Find Your Ideal Coffee</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Caffé Milani World</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Exhibition</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Are You a Professional?</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Magazine</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div>
+      <h4 class="font-sans text-[10px] tracking-widest uppercase text-cream/35 mb-5">Customer Support</h4>
+      <ul class="space-y-3">
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">My Account</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Shipping Policy</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Returns & Refunds</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">FAQ</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Contacts</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal + Country -->
+    <div>
+      <h4 class="font-sans text-[10px] tracking-widest uppercase text-cream/35 mb-5">Legal</h4>
+      <ul class="space-y-3">
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Terms & Conditions</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="font-serif text-sm text-cream/60 hover:text-caramel transition-colors">Accessibility</a></li>
+      </ul>
+      <div class="mt-8">
+        <h4 class="font-sans text-[10px] tracking-widest uppercase text-cream/35 mb-3">Country / Region</h4>
+        <select class="bg-transparent border border-cream/18 text-cream/55 text-xs font-sans px-3 py-2 focus:outline-none focus:border-caramel">
+          <option>Italy (EUR €)</option>
+          <option>United Kingdom (GBP £)</option>
+          <option>France (EUR €)</option>
+          <option>Spain (EUR €)</option>
+          <option>Germany (EUR €)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t py-5" style="border-color:rgba(245,240,232,0.07);">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-sans text-[11px] text-cream/22">© 2026 Caffé Milani. All rights reserved.</p>
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <span class="font-sans text-[10px] text-cream/22 tracking-widest uppercase mr-1">Payments</span>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Visa</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Mastercard</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">PayPal</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Apple Pay</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Google Pay</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Amex</div>
+        <div class="border border-white/10 px-2 py-0.5 rounded text-[10px] text-cream/35 font-sans" style="background:rgba(255,255,255,0.06);">Shop Pay</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════════ -->
+<div x-show="cartOpen" @click.away="cartOpen = false"
+     x-transition:enter="transition ease-out duration-300 transform"
+     x-transition:enter-start="translate-x-full"
+     x-transition:enter-end="translate-x-0"
+     x-transition:leave="transition ease-in duration-200 transform"
+     x-transition:leave-start="translate-x-0"
+     x-transition:leave-end="translate-x-full"
+     class="fixed right-0 top-0 bottom-0 w-96 shadow-2xl z-[100] flex flex-col p-8"
+     style="background:#F0EBE1;">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="font-display text-2xl font-bold text-espresso">Cart</h2>
+    <button @click="cartOpen = false" class="text-espresso hover:text-milani transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="flex-1 flex flex-col items-center justify-center text-center">
+    <div class="w-16 h-16 border border-espresso/12 rounded-full flex items-center justify-center mb-4">
+      <svg class="w-7 h-7 text-espresso/30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <p class="font-display text-lg text-espresso mb-2">Your cart is empty</p>
+    <p class="font-serif text-espresso/40 text-sm mb-6">Add your favourite coffees to get started</p>
+    <a href="#products" @click="cartOpen = false" class="btn-dark">Continue Shopping</a>
+  </div>
+</div>
+<div x-show="cartOpen" @click="cartOpen = false" class="fixed inset-0 z-[99] backdrop-blur-sm"
+     style="background:rgba(26,15,0,0.28);"></div>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
